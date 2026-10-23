@@ -6,6 +6,8 @@ import { saveMedia } from './actions';
 const slots = [
   ['hero','Homepage hero image','hero','Main homepage hero visual'],
   ['welcome','Welcome / introduction image','welcome','Welcome section image'],
+  ['about-section','About section image','general','Main image displayed in the About section'],
+  ['contact-section','Contact section image','general','Main image displayed in the Contact section'],
   ['poster-business','Business offer poster','poster','Promotional poster for local businesses'],
   ['poster-hospital','Hospital offer poster','poster','Promotional poster for hospitals and clinics'],
   ['poster-ecommerce','E-commerce offer poster','poster','Promotional poster for online stores'],
