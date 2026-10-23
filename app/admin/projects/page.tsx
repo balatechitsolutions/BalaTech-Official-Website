@@ -49,7 +49,7 @@ export default async function AdminProjects({ searchParams }: { searchParams: Pr
                 <ProjectFields project={project} />
                 <div className="admin-form-actions">
                   <button className="btn primary" type="submit">Save changes</button>
-                  <form action={deleteProject}><input type="hidden" name="id" value={project.id} /><button className="btn danger" type="submit">Delete</button></form>
+                  <button className="btn danger" type="submit" formAction={deleteProject} formNoValidate>Delete</button>
                 </div>
               </form>
             </details>
