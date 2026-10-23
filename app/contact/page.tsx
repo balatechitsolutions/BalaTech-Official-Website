@@ -1,3 +1,62 @@
-import type { Metadata } from 'next'; import Link from 'next/link';
-export const metadata:Metadata={title:'Contact',description:'Contact BalaTech IT Solutions to discuss a website, e-commerce project or business application.'};
-export default function Contact(){return <><header className="wrap"><nav className="nav"><Link className="brand" href="/"><span className="brand-mark">B</span><span>BalaTech<small>IT SOLUTIONS</small></span></Link><div className="navlinks"><Link href="/services">Services</Link><Link href="/projects">Projects</Link><Link href="/about">About</Link></div><Link className="btn" href="/contact">Let’s talk ↗</Link></nav></header><main className="wrap"><section className="page-top"><span className="kicker">CONTACT</span><h1>Let’s talk about<br/><span className="gradient">what you want to build.</span></h1><p>Tell us a little about your business and the outcome you are looking for. We’ll use that as a starting point for the conversation.</p></section><section className="section"><div className="contact-layout"><div className="contact-card"><span className="kicker">GET IN TOUCH</span><h2>Start with a conversation.</h2><p className="section-intro">For project enquiries, email us directly. Include the kind of website or application you need, your target timeline, and any key requirements.</p><p><strong>Email</strong><br/><a className="gradient" href="mailto:balatech1472@gmail.com">balatech1472@gmail.com</a></p><p className="status">The online enquiry form will be enabled after the dedicated website database and secure submission endpoint are configured.</p></div><div className="contact-card"><span className="kicker">PROJECT BRIEF</span><h3>What to include in your email</h3><p>• Your business name and industry</p><p>• The website or software you need</p><p>• Essential features and integrations</p><p>• Target launch date and budget range</p><a className="btn primary" href="mailto:balatech1472@gmail.com?subject=Project%20enquiry%20%E2%80%94%20BalaTech%20IT%20Solutions">Email a project enquiry ↗</a></div></div></section></main><footer className="footer"><div className="wrap footer-inner"><span>© {new Date().getFullYear()} BalaTech IT Solutions.</span><Link href="/">Back to home ↑</Link></div></footer></>}
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ContactForm from './contact-form';
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Contact BalaTech IT Solutions about websites, e-commerce, hospital websites, and custom business software.',
+};
+
+export default function Contact() {
+  return (
+    <>
+      <header className="wrap">
+        <nav className="nav" aria-label="Main navigation">
+          <Link className="brand" href="/" aria-label="BalaTech IT Solutions home">
+            <span className="brand-mark">B</span><span>BalaTech<small>IT SOLUTIONS</small></span>
+          </Link>
+          <div className="navlinks">
+            <Link href="/services">Services</Link><Link href="/projects">Projects</Link><Link href="/about">About</Link>
+          </div>
+          <Link className="btn" href="/contact">Let’s talk ↗</Link>
+        </nav>
+      </header>
+      <main className="wrap">
+        <section className="page-top">
+          <span className="kicker">CONTACT</span>
+          <h1>Let’s talk about<br /><span className="gradient">what you want to build.</span></h1>
+          <p>Tell us a little about your business and what you want to achieve. We’ll use that as a starting point for the conversation.</p>
+        </section>
+        <section className="section">
+          <div className="contact-layout">
+            <aside className="contact-card">
+              <span className="kicker">GET IN TOUCH</span>
+              <h2>Start with a conversation.</h2>
+              <p className="section-intro">Share your goals, essential features, expected timeline, and any requirements you already know.</p>
+              <p><strong>Email</strong><br /><a className="gradient" href="mailto:balatech1472@gmail.com">balatech1472@gmail.com</a></p>
+              <div className="contact-divider" />
+              <h3>How we can help</h3>
+              <p>• Business and company websites</p>
+              <p>• E-commerce and online stores</p>
+              <p>• Hospital and clinic websites</p>
+              <p>• Custom software and web applications</p>
+              <p className="status">Submitting this form sends your enquiry through Web3Forms to our contact email. Please avoid including sensitive information.</p>
+            </aside>
+            <div className="contact-card">
+              <span className="kicker">PROJECT BRIEF</span>
+              <h2>Tell us about your project.</h2>
+              <p className="section-intro">Fields marked * are required. We’ll use the information to respond to your enquiry.</p>
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <span>© {new Date().getFullYear()} BalaTech IT Solutions.</span>
+          <div className="footer-links"><Link href="/privacy">Privacy</Link><Link href="/">Back to home ↑</Link></div>
+        </div>
+      </footer>
+    </>
+  );
+}
