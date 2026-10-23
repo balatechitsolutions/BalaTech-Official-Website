@@ -53,6 +53,23 @@ export default function Contact() {
             </div>
           </div>
         </section>
+        <section className="section contact-location-section" aria-labelledby="contact-location-title">
+          <div className="contact-location-heading">
+            <span className="kicker">FIND US</span>
+            <h2 id="contact-location-title">BalaTech IT Solutions <span className="gradient">in Rayachoty.</span></h2>
+            <p>Our location in Podalapalli, Rayachoty, Andhra Pradesh 516269.</p>
+            <a className="btn primary" href="https://www.google.com/maps/dir/?api=1&destination=Bala+Tech+IT+Solutions%2C+76%2F56%2C+Podalapalli%2C+Rayachoty%2C+Andhra+Pradesh+516269" target="_blank" rel="noreferrer">Get directions on Google Maps ↗</a>
+          </div>
+          <div className="contact-map-frame">
+            <iframe
+              title="BalaTech IT Solutions location in Rayachoty"
+              src="https://www.google.com/maps?q=Bala+Tech+IT+Solutions%2C+76%2F56%2C+Podalapalli%2C+Rayachoty%2C+Andhra+Pradesh+516269&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </section>
       </main>
       <footer className="footer">
         <div className="wrap footer-inner">
