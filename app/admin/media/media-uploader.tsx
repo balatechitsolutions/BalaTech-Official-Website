@@ -25,7 +25,6 @@ const slots = [
   ['project-hospital','Hospital project image','project','Hospital website project showcase'],
   ['project-business','Business software project image','project','Business software project showcase'],
   ['icon-brand','Brand / icon image','icon','Logo, brand mark or icon artwork'],
-  ['icon-support','Support service icon','icon','Support icon for maintenance services']
 ] as const;
 
 export default function MediaUploader() {
