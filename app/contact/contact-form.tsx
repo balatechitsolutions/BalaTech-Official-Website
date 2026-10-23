@@ -68,16 +68,15 @@ export default function ContactForm() {
           <label htmlFor="contact-service">What do you need? *</label>
           <select id="contact-service" name="service" defaultValue="" required>
             <option value="" disabled>Select a service</option>
-            <option value="Website design and development">Website design & development</option>
-            <option value="Web application">Web application</option>
-            <option value="Mobile application">Mobile application (Android / iOS)</option>
-            <option value="E-commerce website or app">E-commerce website / app</option>
-            <option value="Custom software or business dashboard">Custom software / business dashboard</option>
-            <option value="API and integrations">API development & integrations</option>
-            <option value="UI/UX design">UI/UX design</option>
-            <option value="Website or app maintenance">Maintenance & support</option>
-            <option value="Other digital solution">Other / something else</option>
-            <option value="Not sure yet">Not sure yet — help me choose</option>
+            <option value="Website">Website</option>
+            <option value="Web Application">Web Application</option>
+            <option value="Mobile App">Mobile App</option>
+            <option value="Online Shopping Website / App">Online Shopping Website / App</option>
+            <option value="Business Software">Business Software</option>
+            <option value="Website or App Design">Website or App Design</option>
+            <option value="Website / App Maintenance">Website / App Maintenance</option>
+            <option value="Other Services">Other Services</option>
+            <option value="Not Sure — Need Guidance">Not Sure — Need Guidance</option>
           </select>
         </div>
       </div>
