@@ -1,4 +1,4 @@
-import { createHmac, randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin';
 
@@ -18,7 +18,7 @@ export async function POST() {
     const folder = 'balatech-site';
     const publicId = `site_${timestamp}_${randomBytes(5).toString('hex')}`;
     const params = `folder=${folder}&public_id=${publicId}&timestamp=${timestamp}`;
-    const signature = createHmac('sha1', apiSecret).update(params).digest('hex');
+    const signature = createHash('sha1').update(`${params}${apiSecret}`).digest('hex');
     return NextResponse.json({ cloudName, apiKey, timestamp, folder, publicId, signature });
   } catch {
     return NextResponse.json({ error: 'Administrator authentication required.' }, { status: 401 });
