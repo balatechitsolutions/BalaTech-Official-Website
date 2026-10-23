@@ -2,7 +2,15 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { requireAdmin } from '@/lib/admin';
+
+function createMediaAdminClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceRoleKey) throw new Error('Server-side Supabase admin access is not configured. Add SUPABASE_SERVICE_ROLE_KEY to Vercel.');
+  return createSupabaseClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
+}
 
 function field(data: FormData, name: string, max: number) {
   return String(data.get(name) ?? '').trim().slice(0, max);
@@ -10,7 +18,8 @@ function field(data: FormData, name: string, max: number) {
 const validSlot = (value: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 
 export async function saveMedia(data: FormData) {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
+  const supabase = createMediaAdminClient();
   const id = field(data, 'id', 40);
   const title = field(data, 'title', 140);
   const slot = field(data, 'slot', 100).toLowerCase();
@@ -35,7 +44,8 @@ export async function saveMedia(data: FormData) {
 }
 
 export async function deleteMedia(data: FormData) {
-  const { supabase } = await requireAdmin();
+  await requireAdmin();
+  const supabase = createMediaAdminClient();
   const id = field(data, 'id', 40);
   if (!id) redirect('/admin/media?error=delete');
   // Remove the CMS reference first. Cloudinary assets are retained to avoid accidental permanent data loss.
