@@ -15,7 +15,10 @@ export async function POST() {
       return NextResponse.json({ error: 'Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET to Vercel.' }, { status: 503 });
     }
     const timestamp = Math.floor(Date.now() / 1000);
-    const folder = 'balatech-site';
+    const folder = (process.env.CLOUDINARY_FOLDER || 'BalaTech-Official-Website').replace(/^\/+|\/+$/g, '');
+    if (!folder || folder.split('/').some((part) => !/^[A-Za-z0-9_-]+$/.test(part))) {
+      return NextResponse.json({ error: 'CLOUDINARY_FOLDER must be a valid Cloudinary folder path.' }, { status: 500 });
+    }
     const publicId = `site_${timestamp}_${randomBytes(5).toString('hex')}`;
     const params = `folder=${folder}&public_id=${publicId}&timestamp=${timestamp}`;
     const signature = createHash('sha1').update(`${params}${apiSecret}`).digest('hex');
