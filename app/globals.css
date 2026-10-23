@@ -31,3 +31,6 @@
 
 .admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.admin-shortcuts .tile-icon img{width:100%;height:100%;max-width:38px;max-height:38px;object-fit:cover;border-radius:8px;display:block}
 @media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.admin-stats{grid-template-columns:1fr}}
+
+/* Ensure uploaded brand and service icon artwork scales correctly */
+.brand-mark img{display:block;width:28px;height:28px;object-fit:contain}.tile-icon img.service-icon-image{display:block;width:25px;height:25px;object-fit:contain}.admin-shortcuts .tile-icon img{display:block;width:24px;height:24px;object-fit:contain}.media-card-copy .admin-form{display:grid;gap:11px}.media-card-copy .admin-form label{font-size:11px}.media-card-copy .admin-form input{font-size:12px;min-width:0;padding:9px}
