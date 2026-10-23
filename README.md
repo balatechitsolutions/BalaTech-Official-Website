@@ -1,6 +1,6 @@
 # BalaTech IT Solutions — Official Website
 
-Company website built with Next.js 15, React 19, and TypeScript. This repository and its dedicated Vercel project are separate from Bala Fashion Rayachoty.
+Next.js 15 / React 19 company website. This repository, Vercel project and Supabase project are separate from Bala Fashion Rayachoty.
 
 ## Local development
 
@@ -9,30 +9,50 @@ npm install
 npm run dev
 ```
 
+Copy `.env.example` to `.env.local` and set the variables.
+
 ## Environment variables
 
-Copy `.env.example` to `.env.local` for local development.
+- `NEXT_PUBLIC_SITE_URL`: canonical public site URL.
+- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`: Web3Forms access key for contact submissions.
+- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`: dedicated BalaTech Supabase project for admin authentication and CMS.
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: optional until media management is implemented. Keep the API secret server-side.
 
-- `NEXT_PUBLIC_SITE_URL`: canonical website URL.
-- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`: public Web3Forms access key for the contact form.
-- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`: optional; the current website does not use a Supabase database.
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`: optional until server-side media management is implemented. Never expose the API secret to client-side code.
+Never commit real credentials or `.env.local`. The admin CMS does not use a Supabase service-role key.
 
-Never commit real credentials or `.env.local`.
+## Admin CMS setup (one-time)
 
-## Website routes
+The admin routes use Supabase Auth password sign-in, server-side session cookies and a database allowlist. There is no public sign-up.
 
-- `/` — company overview and service highlights
-- `/services` — service overview
-- `/projects` — portfolio overview (some entries are illustrative and need client-approved case studies)
+1. Open the dedicated BalaTech Supabase project: `ravwdbgxhheqxxzpdsmc`. Confirm the `admin_users`, `site_projects`, and `site_services` tables and RLS policies exist.
+2. In Supabase Dashboard → Authentication → Users, create an administrator account with the intended email and a strong password. Confirm the email/user as required by your Auth settings.
+3. Copy that user's **Auth user UUID**. In Supabase SQL Editor, run the following with the actual UUID and email:
+   ```sql
+   insert into public.admin_users (user_id, email)
+   values ('REPLACE_WITH_AUTH_USER_UUID', 'admin@yourcompany.com')
+   on conflict (user_id) do update set email = excluded.email;
+   ```
+4. In Vercel, make sure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` point to this same dedicated project, then redeploy after environment changes.
+5. Sign in at `https://balatech.tech/admin/login`. Only accounts present in `public.admin_users` can access the dashboard.
+
+Do not add users to `admin_users` unless they should have full content-management access. The SQL editor is the trusted admin provisioning path; the website has no public admin registration.
+
+## Admin capabilities
+
+- `/admin`: protected overview and counts.
+- `/admin/projects`: create, edit, publish/unpublish, and delete portfolio projects.
+- `/admin/services`: create, edit, publish/unpublish, and delete service entries.
+- Public homepage, Projects and Services pages read published CMS content. Initial portfolio/service entries are seeded into the database.
+- Contact form sends submissions to the business inbox through Web3Forms. It does not store enquiries in the CMS database.
+
+## Other routes
+
+- `/` — company overview
+- `/services` — published service catalogue
+- `/projects` — published portfolio
 - `/about` — company profile
-- `/contact` — enquiry form powered by Web3Forms
+- `/contact` — Web3Forms contact form
 - `/privacy` — privacy information
-- `/admin/login` and `/admin` — placeholders only; secure admin authentication and content management are not implemented
 
-## Production
-
-Production domain: https://balatech.tech  
+Production: https://balatech.tech  
 Repository: https://github.com/balatechitsolutions/BalaTech-Official-Website
-
-The public marketing website and contact form are separate from the unfinished admin/CMS. Do not enter credentials on the placeholder admin pages.
