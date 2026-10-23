@@ -27,6 +27,9 @@ export default function Contact() {
           <h1>Let’s talk about<br /><span className="gradient">what you want to build.</span></h1>
           <p>Tell us a little about your business and what you want to achieve. We’ll use that as a starting point for the conversation.</p>
         </section>
+        <section className="contact-image-section" aria-label="Let’s build something together">
+          <div className="contact-image-frame"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85" alt="A team working together on a project" loading="lazy"/><div className="contact-image-overlay"><span className="kicker">LET’S BUILD TOGETHER</span><p>Every good project starts with a clear conversation.</p></div></div>
+        </section>
         <section className="section">
           <div className="contact-layout">
             <aside className="contact-card">
