@@ -426,3 +426,115 @@ img, video, iframe { max-width: 100%; }
     height: 190px;
   }
 }
+
+
+/* Responsive uploaded-image frames and safe CTA wrapping */
+.project-photo,
+.service-photo,
+.service-page-photo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+.project-photo img,
+.service-photo img,
+.service-page-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.project-photo-label {
+  left: clamp(8px, 3%, 17px);
+  right: clamp(8px, 3%, 17px);
+  bottom: clamp(8px, 3%, 15px);
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.offer-poster {
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  align-items: stretch;
+}
+.offer-image,
+.offer-shade {
+  z-index: -1;
+  border-radius: inherit;
+}
+.offer-shade {
+  z-index: 0;
+}
+.offer-content {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  min-width: 0;
+  padding: clamp(14px, 2.2vw, 24px);
+  overflow-wrap: anywhere;
+}
+.offer-label {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.offer-content h3,
+.offer-content p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.offer-link {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.offer-link span {
+  flex: 0 0 auto;
+}
+.poster-watermark {
+  max-width: 24px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .project-photo,
+  .service-photo,
+  .service-page-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .offer-poster {
+    aspect-ratio: 4 / 4.5;
+  }
+  .offer-content {
+    padding: clamp(14px, 4vw, 22px);
+  }
+  .offer-content h3 {
+    font-size: clamp(20px, 5.5vw, 27px);
+  }
+}
+@media (max-width: 420px) {
+  .offer-poster {
+    aspect-ratio: 4 / 5;
+  }
+  .poster-watermark {
+    right: 8px;
+    top: 10px;
+    font-size: 7px;
+  }
+  .project-copy,
+  .service-page-copy {
+    padding: 16px;
+  }
+}
