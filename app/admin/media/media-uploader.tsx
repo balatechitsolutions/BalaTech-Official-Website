@@ -25,11 +25,6 @@ const slots = [
   ['project-hospital','Hospital project image','project','Hospital website project showcase'],
   ['project-business','Business software project image','project','Business software project showcase'],
   ['icon-brand','Brand / icon image','icon','Logo, brand mark or icon artwork'],
-  ['icon-website','Website service icon','icon','Globe icon for website development'],
-  ['icon-ecommerce','E-commerce service icon','icon','Shopping bag icon for e-commerce'],
-  ['icon-software','Business software icon','icon','Dashboard icon for business software'],
-  ['icon-webapp','Web application service icon','icon','Code icon for web applications'],
-  ['icon-hospital','Hospital service icon','icon','Healthcare icon for hospital websites'],
   ['icon-support','Support service icon','icon','Support icon for maintenance services']
 ] as const;
 
