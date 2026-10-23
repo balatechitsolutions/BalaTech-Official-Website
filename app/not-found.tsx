@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main className="wrap"><header className="nav"><Link className="brand" href="/"><span className="brand-mark">B</span><span>BalaTech<small>IT SOLUTIONS</small></span></Link></header><section className="page-top"><span className="kicker">404 · PAGE NOT FOUND</span><h1>This page took<br/><span className="gradient">a wrong turn.</span></h1><p>The page may have moved or the address may be incorrect.</p><Link className="btn primary" href="/">Return to homepage ↗</Link></section></main>}
