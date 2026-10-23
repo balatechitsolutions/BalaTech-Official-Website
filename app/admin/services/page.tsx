@@ -46,7 +46,7 @@ export default async function AdminServices({ searchParams }: { searchParams: Pr
                 <ServiceFields service={service} />
                 <div className="admin-form-actions">
                   <button className="btn primary" type="submit">Save changes</button>
-                  <form action={deleteService}><input type="hidden" name="id" value={service.id} /><button className="btn danger" type="submit">Delete</button></form>
+                  <button className="btn danger" type="submit" formAction={deleteService} formNoValidate>Delete</button>
                 </div>
               </form>
             </details>
