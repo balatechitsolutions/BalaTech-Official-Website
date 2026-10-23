@@ -295,3 +295,101 @@ img, video, iframe { max-width: 100%; }
     line-height: 1.45;
   }
 }
+
+
+/* Unified desktop + mobile layout refinement */
+.hero-visual { overflow: clip; }
+.hero-layout {
+  width: min(1240px, calc(100% - 56px));
+  grid-template-columns: minmax(0, 1.02fr) minmax(340px, .88fr);
+  gap: clamp(32px, 5vw, 72px);
+}
+.hero-copy { min-width: 0; max-width: 680px; }
+.hero-copy h1 { max-width: 760px; font-size: clamp(46px, 5.3vw, 76px); line-height: 1.04; }
+.hero-copy > p { max-width: 590px; }
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.hero-image-frame { width: 100%; aspect-ratio: 1.08 / 1; border-radius: 28px; }
+.floating-card {
+  position: relative;
+  inset: auto;
+  right: auto;
+  bottom: auto;
+  align-self: flex-end;
+  width: min(100%, 410px);
+  max-width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+.offer-section .section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, .75fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+}
+.offer-section .section-head > div,
+.offer-section .section-head h2,
+.offer-section .section-intro { min-width: 0; max-width: 100%; }
+.offer-section .section-head h2 {
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.13;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.offer-poster { min-width: 0; min-height: 390px; }
+.offer-content { padding: clamp(20px, 2vw, 28px); }
+.offer-content h3 { font-size: clamp(21px, 2vw, 28px); overflow-wrap: break-word; }
+.offer-content p { max-width: 38ch; }
+.welcome-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+.welcome-photo { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; }
+.welcome-photo img { display: block; width: 100%; height: 100%; min-height: 300px; max-height: 440px; object-fit: cover; }
+.welcome-visual > div:last-child { min-width: 0; }
+.welcome-visual h2 { font: 750 clamp(30px, 3.6vw, 44px)/1.15 Manrope, sans-serif; letter-spacing: -.045em; margin: 12px 0 16px; text-wrap: balance; }
+@media (min-width: 1200px) {
+  .hero-visual { padding-top: 82px; padding-bottom: 82px; }
+  .hero-image-frame { aspect-ratio: 1.12 / 1; }
+}
+@media (max-width: 1000px) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(290px, .82fr); gap: 28px; width: min(var(--max), calc(100% - 40px)); }
+  .hero-copy h1 { font-size: clamp(42px, 5.8vw, 60px); }
+  .hero-meta { gap: 12px 18px; }
+  .offer-grid { gap: 14px; }
+  .offer-poster { min-height: 360px; }
+  .offer-section .section-head { grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr); }
+}
+@media (max-width: 760px) {
+  .hero-layout { width: min(var(--max), calc(100% - 30px)); grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .hero-visual { padding: 48px 0 38px; }
+  .hero-copy h1 { font-size: clamp(40px, 10vw, 58px); }
+  .hero-art { width: 100%; max-width: 560px; margin-inline: auto; }
+  .hero-image-frame { aspect-ratio: 1.18 / 1; }
+  .floating-card { align-self: stretch; width: 100%; }
+  .offer-section .section-head { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .offer-section .section-head h2 { font-size: clamp(29px, 7.5vw, 40px); }
+  .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-poster, .offer-poster:last-child { min-height: 340px; grid-column: auto; }
+  .offer-poster:last-child { grid-column: 1 / -1; }
+  .welcome-visual { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .welcome-photo img { min-height: 220px; max-height: 320px; }
+}
+@media (max-width: 520px) {
+  .offer-grid { grid-template-columns: minmax(0, 1fr); }
+  .offer-poster, .offer-poster:last-child { grid-column: auto; min-height: 330px; }
+  .hero-copy h1 { font-size: clamp(37px, 10vw, 48px); }
+  .hero-meta { flex-direction: column; gap: 9px; margin-top: 26px; }
+  .section-head { gap: 16px; }
+}
