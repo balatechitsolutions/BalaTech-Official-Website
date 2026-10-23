@@ -14,7 +14,8 @@ export async function saveMedia(data: FormData) {
   const id = field(data, 'id', 40);
   const title = field(data, 'title', 140);
   const slot = field(data, 'slot', 100).toLowerCase();
-  const category = field(data, 'category', 20);
+  const requestedCategory = field(data, 'category', 20);
+  const category = slot === 'hero' ? 'hero' : slot === 'welcome' ? 'welcome' : slot.startsWith('poster-') ? 'poster' : slot.startsWith('service-') ? 'service' : slot.startsWith('project-') ? 'project' : slot.startsWith('icon-') ? 'icon' : requestedCategory;
   const imageUrl = field(data, 'image_url', 1200);
   const publicId = field(data, 'cloudinary_public_id', 300);
   const altText = field(data, 'alt_text', 240);
