@@ -40,9 +40,41 @@ const contactFields: [string,string,number,boolean?,boolean?][] = [
  ['services','Services list (one per line)',1200,true]
 ];
 function Fields({ fields, content }: { fields: [string,string,number,boolean?,boolean?][]; content: Content }) {
- return <>{fields.map(([name,label,max,multiline,required=true]) => <label key={name}>{label}{multiline
-  ? <textarea name={name} defaultValue={content[name] ?? ''} maxLength={max} rows={name==='body'||name==='intro'||name==='services'?4:3} required={required} />
-  : <input name={name} defaultValue={content[name] ?? ''} maxLength={max} required={required} type={name==='instagram'||name==='whatsapp'||name==='facebook'||name==='linkedin'?'url':'text'} placeholder={name==='whatsapp'?'https://wa.me/91XXXXXXXXXX':name==='instagram'?'https://instagram.com/your-page':name==='facebook'?'https://facebook.com/your-page':name==='linkedin'?'https://linkedin.com/company/your-page':undefined} /></label>)}</>;
+ return (
+  <>
+   {fields.map(([name, label, max, multiline, required = true]) => {
+    const placeholder =
+     name === 'whatsapp' ? 'https://wa.me/91XXXXXXXXXX' :
+     name === 'instagram' ? 'https://instagram.com/your-page' :
+     name === 'facebook' ? 'https://facebook.com/your-page' :
+     name === 'linkedin' ? 'https://linkedin.com/company/your-page' :
+     undefined;
+    return (
+     <label key={name}>
+      {label}
+      {multiline ? (
+       <textarea
+        name={name}
+        defaultValue={content[name] ?? ''}
+        maxLength={max}
+        rows={name === 'body' || name === 'intro' || name === 'services' ? 4 : 3}
+        required={required}
+       />
+      ) : (
+       <input
+        name={name}
+        defaultValue={content[name] ?? ''}
+        maxLength={max}
+        required={required}
+        type={['instagram', 'whatsapp', 'facebook', 'linkedin'].includes(name) ? 'url' : 'text'}
+        placeholder={placeholder}
+       />
+      )}
+     </label>
+    );
+   })}
+  </>
+ );
 }
 export default async function AdminSiteContent({ searchParams }: { searchParams: Promise<{ notice?: string; error?: string }> }) {
  const { supabase, admin } = await requireAdmin();
