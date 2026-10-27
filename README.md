@@ -1,6 +1,6 @@
 # BalaTech IT Solutions — Official Website
 
-Next.js 15 / React 19 company website. This repository, Vercel project and Supabase project are separate from Bala Fashion Rayachoty.
+Next.js 15 / React 19 company website. This repository is for the BalaTech IT Solutions company website; Bala Mart is a showcased project.
 
 ## Local development
 
