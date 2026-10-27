@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 type Project = {
   id: string; title: string; slug: string; summary: string; description: string;
-  tech_stack: string[]; status: 'draft' | 'published'; featured: boolean; sort_order: number;
+  tech_stack: string[]; project_url?: string | null; status: 'draft' | 'published'; featured: boolean; sort_order: number;
 };
 
 export default async function AdminProjects({ searchParams }: { searchParams: Promise<{ notice?: string; error?: string }> }) {
@@ -68,6 +68,7 @@ function ProjectFields({ project }: { project?: Project }) {
       <label>Project title *<input name="title" required minLength={2} maxLength={120} defaultValue={project?.title ?? ''} placeholder="e.g. Hospital Website" /></label>
       <label>URL slug *<input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={140} defaultValue={project?.slug ?? ''} placeholder="hospital-website" /></label>
       <label>Short summary *<textarea name="summary" required minLength={5} maxLength={240} defaultValue={project?.summary ?? ''} rows={2} placeholder="One or two sentences about the project" /></label>
+      <label>Project URL (optional)<input name="project_url" type="url" maxLength={1000} defaultValue={project?.project_url ?? ''} placeholder="https://your-live-project.com" /></label>
       <label>Full description<textarea name="description" maxLength={6000} defaultValue={project?.description ?? ''} rows={4} placeholder="Project scope, outcomes and features" /></label>
       <label>Technology stack<input name="tech_stack" maxLength={500} defaultValue={project?.tech_stack?.join(', ') ?? ''} placeholder="Next.js, Django, PostgreSQL" /></label>
       <div className="admin-form-row">
