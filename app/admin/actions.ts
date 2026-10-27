@@ -23,6 +23,7 @@ export async function saveProject(formData: FormData) {
   const title = textField(formData, 'title', 120);
   const slug = textField(formData, 'slug', 140).toLowerCase();
   const summary = textField(formData, 'summary', 240);
+  const projectUrl = textField(formData, 'project_url', 1000);
   const description = textField(formData, 'description', 6000);
   const techStack = textField(formData, 'tech_stack', 500).split(',').map(v => v.trim()).filter(Boolean).slice(0, 20);
   const status = formData.get('status') === 'published' ? 'published' : 'draft';
@@ -30,11 +31,12 @@ export async function saveProject(formData: FormData) {
   const sortOrderRaw = Number(formData.get('sort_order') ?? 0);
   const sortOrder = Number.isFinite(sortOrderRaw) ? Math.max(-10000, Math.min(10000, Math.trunc(sortOrderRaw))) : 0;
 
-  if (title.length < 2 || !validSlug(slug) || summary.length < 5) {
+  const validProjectUrl = !projectUrl || (() => { try { const parsed = new URL(projectUrl); return parsed.protocol === 'https:' || parsed.protocol === 'http:'; } catch { return false; } })();
+  if (title.length < 2 || !validSlug(slug) || summary.length < 5 || !validProjectUrl) {
     redirect('/admin/projects?error=validation');
   }
 
-  const values = { title, slug, summary, description, tech_stack: techStack, status, featured, sort_order: sortOrder };
+  const values = { title, slug, summary, project_url: projectUrl || null, description, tech_stack: techStack, status, featured, sort_order: sortOrder };
   const result = id
     ? await supabase.from('site_projects').update(values).eq('id', id)
     : await supabase.from('site_projects').insert(values);
