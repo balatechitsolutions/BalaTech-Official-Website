@@ -646,3 +646,11 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Keep the main site header fixed in place while the page scrolls. */
+.site-header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:9999;background:rgba(8,11,24,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.site-header .nav{width:min(var(--max),calc(100% - 44px));margin:0 auto;padding-top:14px;padding-bottom:14px}
+body:has(.site-header){padding-top:72px}
+body:has(.site-header) section[id]{scroll-margin-top:100px}
+@media(max-width:560px){.site-header .nav{width:calc(100% - 24px)}body:has(.site-header){padding-top:100px}body:has(.site-header) section[id]{scroll-margin-top:110px}}
