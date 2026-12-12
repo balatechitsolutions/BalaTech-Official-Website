@@ -44,7 +44,9 @@ export async function saveProject(formData: FormData) {
   if (result.error) redirect('/admin/projects?error=save');
   revalidatePath('/admin');
   revalidatePath('/admin/projects');
+  revalidatePath('/admin/media');
   revalidatePath('/projects');
+  revalidatePath('/');
   redirect('/admin/projects?notice=saved');
 }
 
@@ -56,7 +58,9 @@ export async function deleteProject(formData: FormData) {
   if (error) redirect('/admin/projects?error=delete');
   revalidatePath('/admin');
   revalidatePath('/admin/projects');
+  revalidatePath('/admin/media');
   revalidatePath('/projects');
+  revalidatePath('/');
   redirect('/admin/projects?notice=deleted');
 }
 

@@ -23,13 +23,10 @@ const slots = [
   ['icon-webapp','Web application icon image','icon','Icon artwork for web applications'],
   ['icon-hospital','Hospital service icon image','icon','Icon artwork for hospital websites'],
   ['icon-support','Support service icon image','icon','Icon artwork for support services'],
-  ['project-marketplace','Marketplace project image','project','Marketplace project showcase'],
-  ['project-hospital','Hospital project image','project','Hospital website project showcase'],
-  ['project-business','Business software project image','project','Business software project showcase'],
   ['icon-brand','Brand / icon image','icon','Logo, brand mark or icon artwork'],
 ] as const;
 
-export default function MediaUploader() {
+export default function MediaUploader({ projectPlacements }: { projectPlacements: { slot: string; title: string }[] }) {
   const [busy,setBusy] = useState(false);
   const [message,setMessage] = useState('');
   const [preview,setPreview] = useState('');
@@ -74,7 +71,9 @@ export default function MediaUploader() {
     <form action={upload} className="admin-form">
       <label>Image file *<input name="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml" required disabled={busy}/><small>JPG, PNG, WebP, AVIF, GIF or SVG · up to 10 MB</small></label>
       <label>Image title *<input name="title" required minLength={2} maxLength={140} placeholder="e.g. Homepage hero workspace"/></label>
-      <label>Website placement *<select name="slot" required defaultValue="hero">{slots.map(s=><option key={s[0]} value={s[0]}>{s[1]}</option>)}</select><small>Use the same placement to replace an existing image.</small></label>
+      <label>Website placement *<select name="slot" required defaultValue="hero">{slots.map(s=><option key={s[0]} value={s[0]}>{s[1]}</option>)}{projectPlacements.length > 0 && <optgroup label="Projects">{projectPlacements.map(project => (
+        <option key={project.slot} value={project.slot}>{project.title}</option>
+      ))}</optgroup>}</select><small>Use the same placement to replace an existing image.</small></label>
       <label>Category<select name="category" defaultValue="hero">{['hero','welcome','poster','service','project','icon','general'].map(c=><option key={c} value={c}>{c}</option>)}</select></label>
       <label>Alt text<input name="alt_text" maxLength={240} placeholder="Describe the image for accessibility"/></label>
       <label>Sort order<input name="sort_order" type="number" defaultValue="0" min="-10000" max="10000"/></label>
